@@ -53,7 +53,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(40, 48, 40, 48) }
         scroll.addView(root)
         root.addView(TextView(this).apply { text = "Personal WhatsApp AI Agent"; textSize = 22f; setTextColor(Color.WHITE); setTypeface(null, Typeface.BOLD); gravity = Gravity.CENTER; setPadding(0, 0, 0, 24) })
-        fun card(): LinearLayout { val bg = GradientDrawable().apply { setColor(Color.WHITE); cornerRadius = 28f }; return LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; background = bg; setPadding(32, 28, 32, 28); layoutParams = LinearLayout.LayoutParams(-1, -2).here = 0 } }
+        fun card(): LinearLayout { val bg = GradientDrawable().apply { setColor(Color.WHITE); cornerRadius = 28f }; return LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; background = bg; setPadding(32, 28, 32, 28); layoutParams = LinearLayout.LayoutParams(-1, -2) } }
         val c1 = card()
         val sw = CheckBox(this).apply { text = "Agent Chalu Karein (Tick = ON)"; textSize = 18f; setTypeface(null, Typeface.BOLD); setTextColor(Color.parseColor("#1B5E20")); setBackgroundColor(Color.parseColor("#E8F5E9")); setPadding(24, 24, 24, 24); isChecked = prefs.getBoolean("isAgentOn", false) }
         c1.addView(sw)
@@ -94,7 +94,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         try { val p = if (Build.VERSION.SDK_INT >= 33) arrayOf(Manifest.permission.POST_NOTIFICATIONS, Manifest.permission.READ_CONTACTS, Manifest.permission.RECORD_AUDIO, Manifest.permission.READ_MEDIA_AUDIO) else arrayOf(Manifest.permission.READ_CONTACTS, Manifest.permission.RECORD_AUDIO); ActivityCompat.requestPermissions(this, p, 1) } catch (_: Exception) {}
         btnPerm.setOnClickListener { try { startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) } catch (_: Exception) {} }
         btnFiles.setOnClickListener { if (Build.VERSION.SDK_INT >= 30 && !Environment.isExternalStorageManager()) { try { startActivity(Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, Uri.parse("package:$packageName"))) } catch (_: Exception) { startActivity(Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION)) } } else Toast.makeText(this, "Files Permission ON Hai!", Toast.LENGTH_SHORT).show() }
-        swatch : {}
+        
         sw.setOnCheckedChangeListener { _, on -> prefs.edit().putBoolean("isAgentOn", on).apply(); try { val i = Intent(this, KeepAliveService::class.java); if (on) { if (Build.VERSION.SDK_INT >= 26) startForegroundService(i) else startService(i) } else stopService(i) } catch (_: Exception) {} }
         btnIgn.setOnClickListener {
             if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_CONTACTS) != PackageManager.PERMISSION_GRANTED) return@setOnClickListener
@@ -107,7 +107,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
             val ad = ArrayAdapter(this, android.R.layout.simple_list_item_multiple_choice, filt); lv.adapter = ad
             fun sync() { for (i in filt.indices) lv.setItemChecked(i, ign.contains(filt[i])) }; sync()
             lv.setOnItemClickListener { _, _, pos, _ -> val n = filt[pos]; if (lv.isItemChecked(pos)) ign.add(n) else ign.remove(n) }
-            sb.addTextChangedListener(object : TextWatcher { override fun beforeTextChanged(s: CharSequence?, st: Int, c: Int, a: Int) {}; override fun onTextChanged(s. CharSequence?, st: Int, b: Int, c: Int) { val q = s?>toString()?.trim()?.lowercase() ?: ""; filt.clear(); filt.addAll(if (q.isEmpty()) all else all.filter { it.lowercase().contains(q) }); ad.notifyDataSetChanged(); sync() }; override fun afterTextChanged(s: Editable?) {} })
+            sb.addTextChangedListener(object : TextWatcher { override fun beforeTextChanged(s: CharSequence?, st: Int, c: Int, a: Int) {}; override fun onTextChanged(s.CharSequence?, st: Int, b: Int, c: Int) { val q = s?.toString()?.trim()?.lowercase() ?: ""; filt.clear(); filt.addAll(if (q.isEmpty()) all else all.filter { it.lowercase().contains(q) }); ad.notifyDataSetChanged(); sync() }; override fun afterTextChanged(s: Editable?) {} })
             dl.addView(lv)
             AlertDialog.Builder(this).setTitle("Ignored Contacts Search").setView(dl).setPositiveButton("OK") { _, _ -> prefs.edit().putStringSet("ignoredNames", ign).apply(); tvIgn.text = "Ignored (${ign.size}): " + if (ign.isEmpty()) "Koi nahi" else ign.joinToString(", ") }.show()
         }
@@ -115,4 +115,4 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         btn1h.setOnClickListener { tvRep.text = getReport(1) }
         btn24h.setOnClickListener { tvRep.text = getReport(24) }
         btnSpeak.setOnClickListener { tts?.speak(tvRep.text.toString(), TextToSpeech.QUEUE_FLUSH, null, "r") }
-        btnMic.setOnClickListener { val i = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply { putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODELÂ
+        btnMic.setOnClickListener { val i = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply { putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL
