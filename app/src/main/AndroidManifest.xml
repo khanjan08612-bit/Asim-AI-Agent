@@ -1,22 +1,88 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
-  <uses-permission android:name="android.permission.INTERNET" />
-  <uses-permission android:name="android.permission.READ_CONTACTS" />
-  <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
-  <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-  <application android:allowBackup="true" android:label="AI Auto Agent" android:theme="@style/Theme.MaterialComponents.DayNight.DarkActionBar">
-    <activity android:name=".MainActivity" android:exported="true">
-      <intent-filter>
-        <action android:name="android.intent.action.MAIN" />
-        <category android:name="android.intent.category.LAUNCHER" />
-      </intent-filter>
-    </activity>
-    <service android:name=".WhatsAppNotificationService" android:label="AI Auto Agent" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE" android:exported="true">
-      <intent-filter>
-        <action android:name="android.service.notification.NotificationListenerService" />
-      </intent-filter>
-    </service>
-    <service android:name=".KeepAliveService" android:foregroundServiceType="dataSync" android:exported="false" />
-  </application>
-</manifest>
+<ScrollView xmlns:android="http://android.com"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Personal WhatsApp AI Agent"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="12dp" />
+
+        <CheckBox
+            android:id="@+id/switchAgent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Agent Chalu Karein (Tick = ON)"
+            android:textSize="18sp"
+            android:padding="12dp"
+            android:background="#E8F5E9"
+            android:layout_marginBottom="12dp" />
+
+        <Button
+            android:id="@+id/btnPermission"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="1. WhatsApp Connect Karein (Permission ON)"
+            android:layout_marginBottom="12dp" />
+
+        <EditText
+            android:id="@+id/etUserName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Apna Naam Likhein (Maslan: Asim Khan)"
+            android:layout_marginBottom="8dp" />
+
+        <EditText
+            android:id="@+id/etApiKey"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Apni Gemini API Key Paste Karein"
+            android:layout_marginBottom="8dp" />
+
+        <Button
+            android:id="@+id/btnIgnoredContacts"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="2. Ignored Contacts Chunein"
+            android:layout_marginBottom="6dp" />
+
+        <TextView
+            android:id="@+id/tvIgnoredList"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Ignored: Koi nahi"
+            android:layout_marginBottom="12dp" />
+
+        <Button
+            android:id="@+id/btnSave"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Settings Save Karein"
+            android:layout_marginBottom="16dp" />
+
+        <Button
+            android:id="@+id/btnRefreshReport"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Aaj ki Report Dekhein"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:id="@+id/tvReport"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Abhi tak koi message nahi aaya."
+            android:padding="10dp"
+            android:background="#F5F5F5" />
+
+    </LinearLayout>
+</ScrollView>
