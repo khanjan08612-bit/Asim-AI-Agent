@@ -10,8 +10,8 @@ import android.os.Bundle
 import android.provider.ContactsContract
 import android.provider.Settings
 import android.widget.Button
+import android.widget.CheckBox
 import android.widget.EditText
-import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -24,7 +24,7 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
 
         val prefs = getSharedPreferences("AgentPrefs", Context.MODE_PRIVATE)
-        val sw = findViewById<Switch>(R.id.switchAgent)
+        val sw = findViewById<CheckBox>(R.id.switchAgent)
         val etName = findViewById<EditText>(R.id.etUserName)
         val etKey = findViewById<EditText>(R.id.etApiKey)
         val tvIgn = findViewById<TextView>(R.id.tvIgnoredList)
@@ -38,30 +38,41 @@ class MainActivity : AppCompatActivity() {
         tvIgn.text = "Ignored: " + if (ign.isEmpty()) "Koi nahi" else ign.joinToString(", ")
         tvRep.text = prefs.getString("dailyReport", "Abhi tak koi message nahi aaya.")
 
-        val perms = if (Build.VERSION.SDK_INT >= 33) {
-            arrayOf(Manifest.permission.POST_NOTIFICATIONS, Manifest.permission.READ_CONTACTS)
-        } else {
-            arrayOf(Manifest.permission.READ_CONTACTS)
+        try {
+            val perms = if (Build.VERSION.SDK_INT >= 33) {
+                arrayOf(Manifest.permission.POST_NOTIFICATIONS, Manifest.permission.READ_CONTACTS)
+            } else {
+                arrayOf(Manifest.permission.READ_CONTACTS)
+            }
+            ActivityCompat.requestPermissions(this, perms, 1)
+        } catch (_: Exception) {
         }
-        ActivityCompat.requestPermissions(this, perms, 1)
 
         findViewById<Button>(R.id.btnPermission).setOnClickListener {
-            startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
+            try {
+                startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
+            } catch (_: Exception) {
+                Toast.makeText(this, "Settings mein Notification Access kholein", Toast.LENGTH_LONG).show()
+            }
         }
 
         sw.setOnCheckedChangeListener { _, on ->
             prefs.edit().putBoolean("isAgentOn", on).apply()
-            val i = Intent(this, KeepAliveService::class.java)
-            if (on) {
-                if (Build.VERSION.SDK_INT >= 26) startForegroundService(i) else startService(i)
-            } else {
-                stopService(i)
+            try {
+                val i = Intent(this, KeepAliveService::class.java)
+                if (on) {
+                    if (Build.VERSION.SDK_INT >= 26) startForegroundService(i) else startService(i)
+                } else {
+                    stopService(i)
+                }
+            } catch (_: Exception) {
             }
+            Toast.makeText(this, if (on) "Agent ON Ho Gaya!" else "Agent OFF Ho Gaya!", Toast.LENGTH_SHORT).show()
         }
 
         findViewById<Button>(R.id.btnIgnoredContacts).setOnClickListener {
             if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_CONTACTS) != PackageManager.PERMISSION_GRANTED) {
-                Toast.makeText(this, "Pehle Contacts ki permission dein", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Pehle Contacts ki permission Allow karein", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
             val list = mutableListOf<String>()
