@@ -1,15 +1,90 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="16dp">
-  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
-    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Personal WhatsApp AI Agent" android:textSize="22sp" android:textStyle="bold" android:layout_marginBottom="12dp"/>
-    <Switch android:id="@+id/switchAgent" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Agent Chalu Karein (ON / OFF)" android:textSize="18sp" android:padding="12dp" android:background="#E8F5E9" android:layout_marginBottom="12dp"/>
-    <Button android:id="@+id/btnPermission" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="1. WhatsApp Connect Karein (Permission ON)" android:layout_marginBottom="12dp"/>
-    <EditText android:id="@+id/switchAgent" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Apna Naam Likhein (Maslan: Asim Khan)" android:layout_marginBottom="8dp"/>
-    <EditText android:id="@+id/etUserName" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Apni Gemini API Key Paste Karein" android:layout_marginBottom="8dp"/>
-    <Button android:id="@+id/btnPermission" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="2. Ignored Contacts Chunein" android:layout_marginBottom="6dp"/>
-    <TextView android:id="@+id/etApiKey" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Ignored: Koi nahi" android:layout_marginBottom="12dp"/>
-    <Button android:id="@+id/etUserName" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Settings Save Karein" android:backgroundTint="#1976D2" android:textColor="#FFFFFF" android:layout_marginBottom="16dp"/>
-    <Button android:id="@+id/etApiKey" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Aaj ki Report Dekhein" android:layout_marginBottom="8dp"/>
-    <TextView android:id="@+id/btnIgnoredContacts" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Abhi tak koi message nahi aaya." android:padding="10dp" android:background="#F5F5F5"/>
-  </LinearLayout>
+<ScrollView xmlns:android="http://android.com"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Personal WhatsApp AI Agent"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="12dp" />
+
+        <Switch
+            android:id="@+id/switchAgent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Agent Chalu Karein (ON / OFF)"
+            android:textSize="18sp"
+            android:padding="12dp"
+            android:background="#E8F5E9"
+            android:layout_marginBottom="12dp" />
+
+        <Button
+            android:id="@+id/btnPermission"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="1. WhatsApp Connect Karein (Permission ON)"
+            android:layout_marginBottom="12dp" />
+
+        <EditText
+            android:id="@+id/etUserName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Apna Naam Likhein (Maslan: Asim Khan)"
+            android:layout_marginBottom="8dp" />
+
+        <EditText
+            android:id="@+id/etApiKey"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Apni Gemini API Key Paste Karein"
+            android:layout_marginBottom="8dp" />
+
+        <Button
+            android:id="@+id/btnIgnoredContacts"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="2. Ignored Contacts Chunein"
+            android:layout_marginBottom="6dp" />
+
+        <TextView
+            android:id="@+id/tvIgnoredList"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Ignored: Koi nahi"
+            android:layout_marginBottom="12dp" />
+
+        <Button
+            android:id="@+id/btnSave"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Settings Save Karein"
+            android:backgroundTint="#1976D2"
+            android:textColor="#FFFFFF"
+            android:layout_marginBottom="16dp" />
+
+        <Button
+            android:id="@+id/btnRefreshReport"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Aaj ki Report Dekhein"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:id="@+id/tvReport"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Abhi tak koi message nahi aaya."
+            android:padding="10dp"
+            android:background="#F5F5F5" />
+
+    </LinearLayout>
 </ScrollView>
