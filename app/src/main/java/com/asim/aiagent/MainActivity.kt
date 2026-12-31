@@ -27,13 +27,15 @@ class MainActivity : AppCompatActivity() {
     tvRep.text = prefs.getString("dailyReport", "Abhi tak koi message nahi aaya.")
     val perms = if (Build.VERSION.SDK_INT >= 33) arrayOf(Manifest.permission.POST_NOTIFICATIONS, Manifest.permission.READ_CONTACTS) else arrayOf(Manifest.permission.READ_CONTACTS)
     ActivityCompat.requestPermissions(this, perms, 1)
-    findViewById<Button>(R.id.btnPermission).setOnClickListener { startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) }
-    sw.setOnCheckedChangeListener { _, on -> prefs.edit().putBoolean("isAgentOn", on).apply(); val i = Intent(this, KeepAliveService::class.java); if (on) { if (Build.VERSION.SDK_INT >= 26) startForegroundService(i) else startService(i) } else stopService(i) }
+    findViewById<Button>(R.id.btnPermission).setOnClickListener { startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
+}
+    sw.setOnCheckedChangeListener { _, on -> prefs.edit().putBoolean("isAgentOn", on).apply(); val i = Intent(this, KeepAliveService::class.java); if (on) { if (Build.VERSION.SDK_INT >= 26) startForegroundService(i) else startService(i) } else stopService(i)
+}
     findViewById<Button>(R.id.btnIgnoredContacts).setOnClickListener {
       if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_CONTACTS) != PackageManager.PERMISSION_GRANTED) return@setOnClickListener
       val list = mutableListOf<String>()
-      contentResolver.query(ContactsContract.Contacts.CONTENT_URI, null, null, null, ContactsContract.Contacts.DISPLAY_NAME + " ASC")?.use { c -> val idx = c.getColumnIndex(ContactsContract.Contacts.DISPLAY_NAME); while (c.moveToNext()) if (idx >= 0) c.getString(idx)?.let { if (!list.contains(it)) list.add(it) } }
-      val arr = list.toTypedArray()
+      contentResolver.query(ContactsContract.Contacts.CONTENT_URI. null, null, null, ContactsContract.Contacts.DISPLAY_NAME + " ASC")?.use { c -> val idx = c.getColumnIndex(ContactsContract.Contacts.DISPLAY_NAME); while (c.moveToNext()) if (idx >= 0) c.getString(idx)?.let { if (!list.contains(it)) list.add(it) } }
+      val arq = list.toTypedArray()
       val chk = BooleanArray(arr.size) { ign.contains(arr[it]) }
       AlertDialog.Builder(this).setTitle("Ignored Contacts Tick Karein").setMultiChoiceItems(arr, chk) { _, w, c -> if (c) ign.add(arr[w]) else ign.remove(arr[w]) }.setPositiveButton("OK") { _, _ -> prefs.edit().putStringSet("ignoredNames", ign).apply(); tvIgn.text = "Ignored: " + if (ign.isEmpty()) "Koi nahi" else ign.joinToString(", ") }.show()
     }
