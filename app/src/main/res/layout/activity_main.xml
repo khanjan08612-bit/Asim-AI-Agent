@@ -17,11 +17,11 @@
             android:textStyle="bold"
             android:layout_marginBottom="12dp" />
 
-        <Switch
+        <CheckBox
             android:id="@+id/switchAgent"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Agent Chalu Karein (ON / OFF)"
+            android:text="Agent Chalu Karein (Tick = ON)"
             android:textSize="18sp"
             android:padding="12dp"
             android:background="#E8F5E9"
@@ -67,8 +67,6 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Settings Save Karein"
-            android:backgroundTint="#1976D2"
-            android:textColor="#FFFFFF"
             android:layout_marginBottom="16dp" />
 
         <Button
